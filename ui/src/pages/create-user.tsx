@@ -3,7 +3,7 @@ import { useCallback, useState } from 'preact/hooks'
 import { Input } from '../components/form/input'
 import { FetchError, userAPI } from '../api'
 import { Form } from '../components/form/form'
-import { bind } from '@zwzn/spicy'
+import { bind } from '@abibby/bind'
 import { useLocation } from 'preact-iso'
 
 export function CreateUser() {
@@ -41,7 +41,7 @@ export function CreateUser() {
     return (
         <Fragment>
             <h1>Create User</h1>
-            <Form onSubmit={submit} onCleanup={bind(false, setRunning)}>
+            <Form onSubmit={submit} onCleanup={bind(setRunning, false)}>
                 <Input
                     title='Username'
                     type='text'

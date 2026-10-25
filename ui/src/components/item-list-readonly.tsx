@@ -1,4 +1,4 @@
-import { bind } from '@zwzn/spicy'
+import { bind } from '@abibby/bind'
 import classNames from 'classnames'
 import { Fragment, h } from 'preact'
 import { Item, UserItem } from '../api'
@@ -52,7 +52,7 @@ function ReadonlyRow({ item, userItem: ui }: Readonly<ReadonlyRowProps>) {
             >
                 <span
                     class={styles.name}
-                    onClick={bind(`/item/${item.id}`, openModal)}
+                    onClick={bind(openModal, `/item/${item.id}`)}
                 >
                     {item.name}
                     {hasExtraInfo && ' *'}
