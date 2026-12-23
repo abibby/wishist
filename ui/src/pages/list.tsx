@@ -67,36 +67,34 @@ function ActiveUserList({ items, loading }: MyListProps) {
 
     const moveItem = useCallback(async (item: Item, newOrder: number) => {
         const oldOrder = item.order
-        setSortedItems(prevItems => {
-            return prevItems?.map(it => {
-                if (it.id === item.id) {
-                    return itemAPI.softUpdate({ ...it, order: newOrder })
-                }
+        const nextItems = (sortedItems ?? []).map(it => {
+            if (it.id === item.id) {
+                return { ...it, order: newOrder }
+            }
 
-                if (oldOrder > newOrder) {
-                    if (it.order >= newOrder && it.order < oldOrder) {
-                        return itemAPI.softUpdate({
-                            ...it,
-                            order: it.order + 1,
-                        })
-                    }
-                } else if (oldOrder < newOrder) {
-                    if (it.order > oldOrder && it.order <= newOrder) {
-                        return itemAPI.softUpdate({
-                            ...it,
-                            order: it.order - 1,
-                        })
-                    }
-                }
+            if (oldOrder > newOrder && it.order >= newOrder && it.order < oldOrder) {
+                return { ...it, order: it.order + 1 }
+            }
+            if (oldOrder < newOrder && it.order > oldOrder && it.order <= newOrder) {
+                return { ...it, order: it.order - 1 }
+            }
+            return it
+        }).sort((a, b) => a.order - b.order)
 
-                return it
-            })
+        // Keep the cached/API list in sync with the optimistic display so a
+        // concurrent list refresh cannot restore the pre-move positions.
+        nextItems.forEach(next => {
+            const previous = sortedItems?.find(it => it.id === next.id)
+            if (previous && previous.order !== next.order) {
+                itemAPI.softUpdate(next)
+            }
         })
+        setSortedItems(nextItems)
         await itemAPI.update({
             ...item,
             order: newOrder,
         })
-    }, [])
+    }, [sortedItems])
 
     return (
         <Fragment>
