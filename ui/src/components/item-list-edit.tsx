@@ -1,4 +1,4 @@
-import { bind, bindValue } from '@zwzn/spicy'
+import { bind, bindValue } from '@abibby/bind'
 import classNames from 'classnames'
 import debounce from 'lodash.debounce'
 import { Fragment, h } from 'preact'
@@ -160,7 +160,7 @@ export function ItemListEdit({
                             i >= move.start + move.offset,
                     })}
                     item={item}
-                    onStartMove={bind(i, item, startMove)}
+                    onStartMove={bind(startMove, i, item)}
                 />
             ))}
             <li>
@@ -272,7 +272,7 @@ function Row({ class: className, item, onStartMove }: RowProps) {
                     />
                 )}
                 <div class={styles.actions}>
-                    <button onClick={bind(`/item/${item.id}/edit`, openModal)}>
+                    <button onClick={bind(openModal, `/item/${item.id}/edit`)}>
                         <ChevronRight />
                     </button>
                 </div>

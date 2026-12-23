@@ -6,7 +6,7 @@ import classNames from 'classnames'
 import styles from './item-view.module.css'
 import { ErrorFetchError } from '../../pages/error-fetch-error'
 import { useCallback, useState } from 'preact/hooks'
-import { bind } from '@zwzn/spicy'
+import { bind } from '@abibby/bind'
 import { Spinner } from '../spinner'
 import { sleep } from '../../utils'
 
@@ -111,13 +111,13 @@ export function ItemViewModal() {
                 )}
                 <button
                     class={classNames({ primary: isThinking })}
-                    onClick={bind('thinking', setType)}
+                    onClick={bind(setType, 'thinking')}
                 >
                     Thinking of Buying
                 </button>
                 <button
                     class={classNames({ primary: isPurchased })}
-                    onClick={bind('purchased', setType)}
+                    onClick={bind(setType, 'purchased')}
                 >
                     Bought It
                 </button>

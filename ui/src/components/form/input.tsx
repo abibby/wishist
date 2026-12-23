@@ -1,4 +1,4 @@
-import { bindValue } from '@zwzn/spicy'
+import { bindValue } from '@abibby/bind'
 import { h } from 'preact'
 import { FormComponent, FormComponentProps } from './form-component'
 import styles from './form-component.module.css'
