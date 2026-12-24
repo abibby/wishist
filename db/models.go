@@ -101,10 +101,10 @@ type UserItem struct {
 	model.BaseModel
 	mixins.Timestamps
 	mixins.SoftDelete
-	UserID int    `db:"user_id,primary" json:"-"`
-	ItemID int    `db:"item_id,primary" json:"item_id"`
-	Type   string `db:"type"            json:"type"`
-	// ItemUsername string `db:"item_username,readonly" json:"item_username"`
+	UserID       int    `db:"user_id,primary" json:"-"`
+	ItemID       int    `db:"item_id,primary" json:"item_id"`
+	Type         string `db:"type"            json:"type"`
+	ItemUsername string `db:"username,readonly" json:"item_username"`
 }
 
 func UserItemQuery(ctx context.Context) *builder.ModelBuilder[*UserItem] {

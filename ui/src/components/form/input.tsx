@@ -3,7 +3,7 @@ import { h } from 'preact'
 import { FormComponent, FormComponentProps } from './form-component'
 import styles from './form-component.module.css'
 
-export type InputType = 'text' | 'number' | 'password'
+export type InputType = 'text' | 'number' | 'password' | 'email'
 
 export interface InputProps extends FormComponentProps {
     type?: InputType

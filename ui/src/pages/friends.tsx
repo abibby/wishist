@@ -2,13 +2,18 @@ import { Fragment, h } from 'preact'
 import { circleAPI, friendAPI } from '../api'
 import { useUser } from '../auth'
 import { ErrorFetchError } from './error-fetch-error'
-import { useMemo } from 'preact/hooks'
+import { useCallback, useMemo } from 'preact/hooks'
 import { EntityList } from '../components/entity-list'
+import { bind } from '@abibby/bind'
+import { useOpenModal } from '../components/modal'
+import styles from './friends.module.css'
+import { UserPlus } from 'preact-feather'
 
 export function Friends() {
     const [user, userLoading] = useUser()
     const [friends, friendErr] = friendAPI.useList()
     const [circles, circleErr] = circleAPI.useList()
+    const openModal = useOpenModal()
 
     const friendsSorted = useMemo(() => {
         if (!friends) {
@@ -18,6 +23,13 @@ export function Friends() {
             return a.name.localeCompare(b.name)
         })
     }, [friends])
+
+    const addUser = useCallback(
+        (circleID: number) => {
+            openModal(`/circle/${circleID}/add-user`)
+        },
+        [openModal],
+    )
 
     if (userLoading) {
         return <Fragment />
@@ -42,12 +54,17 @@ export function Friends() {
         <Fragment>
             <h1>Friends</h1>
             <EntityList items={friendsSorted} />
-            {/* <h2>Circles</h2> */}
             {circles?.map(circle => (
                 <section key={circle.id}>
-                    <h3>{circle.name} Circle</h3>
+                    <div class={styles.circleHeader}>
+                        <h3>{circle.name} Circle</h3>
+                        <button onClick={bind(addUser, circle.id)}>
+                            <UserPlus />
+                        </button>
+                    </div>
                     <EntityList
                         items={circle.users
+                            .filter(circleUser => circleUser.id !== user.id)
                             .slice()
                             .sort((a, b) => a.name.localeCompare(b.name))}
                     />

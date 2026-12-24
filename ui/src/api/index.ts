@@ -2,6 +2,7 @@ import { db } from '../database'
 import { FetchError } from './fetch-error'
 import { NoArgs, buildRestModel } from './rest'
 import { User } from './user'
+import { apiFetch } from './internal'
 
 export type { User }
 export { FetchError }
@@ -12,7 +13,7 @@ export type Circle = {
     users: User[]
 }
 
-export const circleAPI = buildRestModel<
+const circleRestAPI = buildRestModel<
     Circle,
     'id',
     NoArgs,
@@ -20,6 +21,17 @@ export const circleAPI = buildRestModel<
     never,
     never
 >('/circle', 'id', db.circles)
+
+export const circleAPI = {
+    ...circleRestAPI,
+    async addUser(circleID: number, user: string): Promise<void> {
+        await apiFetch('/circle/user', null, {
+            method: 'POST',
+            body: JSON.stringify({ circle_id: circleID, user }),
+        })
+        await circleRestAPI.list()
+    },
+}
 
 export type Item = {
     id: number
