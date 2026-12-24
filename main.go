@@ -177,6 +177,11 @@ func main() {
 
 			r.Get("/user/current", controller.GetCurrentUser)
 
+			r.Group("/circle", func(r *router.Router) {
+				r.Post("", controller.CircleCreate)
+				r.Get("", controller.CircleList)
+			})
+
 			r.Group("/item", func(r *router.Router) {
 				r.Post("", controller.ItemCreate)
 				r.Put("", controller.ItemUpdate)

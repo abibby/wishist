@@ -1,11 +1,12 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { Item, User, UserFriend, UserItem } from './api'
+import type { Circle, Item, User, UserFriend, UserItem } from './api'
 
 const db = new Dexie('Wishist') as Dexie & {
     items: EntityTable<Item, 'id'>
     userItems: EntityTable<UserItem, 'item_id'>
     friends: EntityTable<UserFriend, 'friend_id'>
     users: EntityTable<User, 'id'>
+    circles: EntityTable<Circle, 'id'>
 }
 
 db.version(1).stores({
@@ -20,6 +21,10 @@ db.version(2).stores({
     userItems: 'item_id,item_username',
     friends: 'friend_id',
     users: 'id,username',
+})
+
+db.version(3).stores({
+    circles: 'id',
 })
 
 export { db }

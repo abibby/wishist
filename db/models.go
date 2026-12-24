@@ -123,3 +123,47 @@ type Friend struct {
 func FriendQuery(ctx context.Context) *builder.ModelBuilder[*Friend] {
 	return builder.From[*Friend]().WithContext(ctx)
 }
+
+//go:generate spice generate:migration
+type Circle struct {
+	model.BaseModel
+	mixins.Timestamps
+	mixins.SoftDelete
+	ID   int    `db:"id,autoincrement,primary" json:"id"`
+	Name string `db:"name"                     json:"name"`
+
+	UserCircles *builder.HasMany[*UserCircle] `json:"-"`
+
+	Users []*User `db:"-" json:"users"`
+}
+
+func CircleQuery(ctx context.Context) *builder.ModelBuilder[*Circle] {
+	return builder.From[*Circle]().WithContext(ctx)
+}
+
+func (c *Circle) LoadUsers() {
+	if ucs, ok := c.UserCircles.Value(); ok {
+		c.Users = make([]*User, 0, len(ucs))
+		for _, uc := range ucs {
+			if u, ok := uc.User.Value(); ok {
+				c.Users = append(c.Users, u)
+			}
+		}
+	}
+}
+
+//go:generate spice generate:migration
+type UserCircle struct {
+	model.BaseModel
+	mixins.Timestamps
+	mixins.SoftDelete
+	UserID   int    `db:"user_id,primary"   json:"-"`
+	CircleID int    `db:"circle_id,primary" json:"circle_id"`
+	Role     string `db:"role"              json:"role"`
+
+	User *builder.BelongsTo[*User] `json:"user"`
+}
+
+func UserCircleQuery(ctx context.Context) *builder.ModelBuilder[*UserCircle] {
+	return builder.From[*UserCircle]().WithContext(ctx)
+}

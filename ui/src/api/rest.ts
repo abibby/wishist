@@ -248,6 +248,11 @@ export function buildRestModel<
 
             return models
         },
+        async view(id: IDType<T, K>): Promise<T> {
+            const model = await apiFetch<T>(`${url}/${id}`)
+            buss.dispatchEvent(new ModelEvent('update', [model]))
+            return model
+        },
         async create(request: TCreateRequest): Promise<T> {
             const model = await apiFetch<T>(url, null, {
                 method: 'POST',

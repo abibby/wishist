@@ -6,6 +6,21 @@ import { User } from './user'
 export type { User }
 export { FetchError }
 
+export type Circle = {
+    id: number
+    name: string
+    users: User[]
+}
+
+export const circleAPI = buildRestModel<
+    Circle,
+    'id',
+    NoArgs,
+    Omit<Circle, 'id'>,
+    never,
+    never
+>('/circle', 'id', db.circles)
+
 export type Item = {
     id: number
     username: string
