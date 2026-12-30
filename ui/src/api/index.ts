@@ -16,10 +16,10 @@ export type Circle = {
 const circleRestAPI = buildRestModel<
     Circle,
     'id',
-    NoArgs,
-    Omit<Circle, 'id'>,
-    never,
-    never
+    NoArgs | Partial<Circle>,
+    Pick<Circle, 'name'>,
+    Pick<Circle, 'id' | 'name'>,
+    Pick<Circle, 'id'>
 >('/circle', 'id', db.circles)
 
 export const circleAPI = {
@@ -28,6 +28,13 @@ export const circleAPI = {
         await apiFetch('/circle/user', null, {
             method: 'POST',
             body: JSON.stringify({ circle_id: circleID, user }),
+        })
+        await circleRestAPI.list()
+    },
+    async removeUser(circleID: number, userID: number): Promise<void> {
+        await apiFetch('/circle/user', null, {
+            method: 'DELETE',
+            body: JSON.stringify({ circle_id: circleID, user_id: userID }),
         })
         await circleRestAPI.list()
     },

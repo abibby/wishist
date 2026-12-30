@@ -19,6 +19,8 @@ import { ChangePasswordModal } from './components/modals/change-password'
 import { ItemEditModal } from './components/modals/item-edit'
 import { ItemViewModal } from './components/modals/item-view'
 import { CircleAddUserModal } from './components/modals/circle-add-user'
+import { CircleEditModal } from './components/modals/circle-edit'
+import { CircleCreateModal } from './components/modals/circle-create'
 import { registerServiceWorker } from './register-sw'
 import { InstallModal } from './components/modals/install'
 import { GlobalSpinner } from './components/spinner'
@@ -50,6 +52,8 @@ function Modals() {
             <Route component={ItemEditModal} path='/item/:id/edit' />
             <Route component={ItemViewModal} path='/item/:id' />
             <Route component={CircleAddUserModal} path='/circle/:id/add-user' />
+            <Route component={CircleEditModal} path='/circle/:id/edit' />
+            <Route component={CircleCreateModal} path='/circle/create' />
             <Route component={InstallModal} path='/install' />
             <Route component={DefaultModal} default />
         </Router>

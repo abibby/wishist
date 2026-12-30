@@ -1,0 +1,25 @@
+.peopleHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.peopleHeader h3 {
+    margin: 0;
+}
+
+.addPerson {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.addPerson > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.addPerson > button {
+    margin-bottom: 0.75rem;
+}

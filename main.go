@@ -180,7 +180,10 @@ func main() {
 			r.Group("/circle", func(r *router.Router) {
 				r.Post("", controller.CircleCreate)
 				r.Get("", controller.CircleList)
+				r.Put("", controller.CircleUpdate)
+				r.Delete("", controller.CircleDelete)
 				r.Post("/user", controller.CircleAddUser)
+				r.Delete("/user", controller.CircleRemoveUser)
 			})
 
 			r.Group("/item", func(r *router.Router) {

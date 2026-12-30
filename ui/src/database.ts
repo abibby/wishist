@@ -25,6 +25,10 @@ db.version(2).stores({
 
 db.version(3).stores({
     circles: 'id',
+    items: 'id,username',
+    userItems: 'item_id,item_username',
+    friends: 'friend_id',
+    users: 'id,username',
 })
 
 export { db }

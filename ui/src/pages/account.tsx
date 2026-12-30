@@ -10,7 +10,7 @@ import { Edit } from 'preact-feather'
 import { GravatarQuickEditorCore } from '@gravatar-com/quick-editor'
 import { Form } from '../components/form/form'
 import { Input } from '../components/form/input'
-import { circleAPI, userAPI } from '../api'
+import { userAPI } from '../api'
 
 export function Account() {
     const { route } = useLocation()
@@ -47,7 +47,6 @@ export function Account() {
     }, [quickEditorCore])
 
     const [name, setName] = useState('')
-    const [circleName, setCircleName] = useState('')
 
     useEffect(() => {
         setName(user?.name ?? '')
@@ -63,14 +62,9 @@ export function Account() {
         })
     }, [name, user?.id])
 
-    const createNewCircle = useCallback(async () => {
-        await circleAPI.create(circleName)
-        setCircleName('')
-    }, [circleName])
-
     return (
         <Fragment>
-            <h1>Settings</h1>
+            <h1>Account</h1>
 
             <div class={styles.avatarWrapper} onClick={editAvatar}>
                 <img
@@ -90,19 +84,6 @@ export function Account() {
                 />
                 <div class={styles.controlls}>
                     <button class='primary'>Save</button>
-                </div>
-            </Form>
-
-            <h2>Create a circle</h2>
-            <Form class={styles.form} onSubmit={createNewCircle}>
-                <Input
-                    title='Circle name'
-                    name='circle_name'
-                    value={circleName}
-                    onInput={setCircleName}
-                />
-                <div class={styles.controlls}>
-                    <button class='primary'>Create circle</button>
                 </div>
             </Form>
 

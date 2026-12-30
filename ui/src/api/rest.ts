@@ -58,16 +58,13 @@ export function buildRestModel<
     const buss = new EventTarget<Record<string, ModelEvent<T>>>()
 
     function filteredItems(filters: Partial<T>) {
-        console.log(
-            'cache',
-            table.name,
-            firstOrAll(Object.keys(filters)),
-            firstOrAll(Object.values(filters)),
-        )
-
-        return table
-            .where(firstOrAll(Object.keys(filters)))
-            .equals(firstOrAll(Object.values(filters)))
+        const keys = Object.keys(filters)
+        const values = Object.values(filters)
+        // console.log('cache', table.name, keys, values)
+        if (keys.length === 0) {
+            return table
+        }
+        return table.where(firstOrAll(keys)).equals(firstOrAll(values))
     }
 
     async function put(e: ModelEvent<T>): Promise<void> {

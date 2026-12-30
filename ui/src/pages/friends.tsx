@@ -7,12 +7,12 @@ import { EntityList } from '../components/entity-list'
 import { bind } from '@abibby/bind'
 import { useOpenModal } from '../components/modal'
 import styles from './friends.module.css'
-import { UserPlus } from 'preact-feather'
+import { Edit } from 'preact-feather'
 
 export function Friends() {
     const [user, userLoading] = useUser()
     const [friends, friendErr] = friendAPI.useList()
-    const [circles, circleErr] = circleAPI.useList()
+    const [circles, circleErr] = circleAPI.useList({})
     const openModal = useOpenModal()
 
     const friendsSorted = useMemo(() => {
@@ -24,9 +24,9 @@ export function Friends() {
         })
     }, [friends])
 
-    const addUser = useCallback(
+    const editCircle = useCallback(
         (circleID: number) => {
-            openModal(`/circle/${circleID}/add-user`)
+            openModal(`/circle/${circleID}/edit`)
         },
         [openModal],
     )
@@ -58,8 +58,12 @@ export function Friends() {
                 <section key={circle.id}>
                     <div class={styles.circleHeader}>
                         <h3>{circle.name} Circle</h3>
-                        <button onClick={bind(addUser, circle.id)}>
-                            <UserPlus />
+                        <button
+                            class='plain'
+                            aria-label={`Edit ${circle.name} circle`}
+                            onClick={bind(editCircle, circle.id)}
+                        >
+                            <Edit />
                         </button>
                     </div>
                     <EntityList
@@ -70,6 +74,9 @@ export function Friends() {
                     />
                 </section>
             ))}
+            <button class='primary' onClick={() => openModal('/circle/create')}>
+                Create circle
+            </button>
         </Fragment>
     )
 }
