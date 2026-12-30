@@ -30,7 +30,8 @@ export default defineConfig(({ mode }): UserConfig => {
                     theme_color: '#31363f',
                     background_color: '#222831',
                     start_url: '/',
-                    id: isProd ? 'ca.wishist' : 'ca.wishist.' + mode,
+                    id: isProd ? 'app.wishist' : 'app.wishist.' + mode,
+                    orientation: 'natural',
                     screenshots: [
                         {
                             label: 'Your Wishlist',
