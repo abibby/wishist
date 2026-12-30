@@ -1,39 +1,53 @@
-import { h } from 'preact'
+import { Fragment, h } from 'preact'
 import { ChevronRight } from 'preact-feather'
 import type { User, UserFriend } from '../api'
 import { day, hour, minute } from '../time'
 import styles from './entity-list.module.css'
+import { useMemo } from 'preact/hooks'
 
-export function EntityList({
-    items,
+export function UserList({
+    users,
 }: {
-    items: User[] | UserFriend[] | undefined
+    users: User[] | UserFriend[] | undefined
 }) {
+    const usersSorted = useMemo(() => {
+        if (!users) {
+            return users
+        }
+        return Array.from(users).sort((a, b) => {
+            return a.name.localeCompare(b.name)
+        })
+    }, [users])
     return (
         <ul class={styles.list}>
-            {items?.map(user => (
+            {usersSorted?.map(user => (
                 <li key={user.id}>
-                    <EntityListRow user={user} />
+                    <UserListRow user={user} />
                 </li>
             ))}
         </ul>
     )
 }
 
-function EntityListRow({ user }: { user: User | UserFriend }) {
-    const detail = 'last_updated' in user
-        ? `Last updated ${formatDate(user.last_updated)}`
-        : undefined
+function UserListRow({ user }: { user: User | UserFriend }) {
+    const detail =
+        'last_updated' in user
+            ? `Last updated ${formatDate(user.last_updated)}`
+            : undefined
     const content = (
-        <>
+        <Fragment>
             <img class={styles.avatar} src={user.avatar_url} alt='' />
             <div class={styles.name}>{user.name}</div>
             {detail && <div class={styles.detail}>{detail}</div>}
             <ChevronRight class={styles.chevron} />
-        </>
+        </Fragment>
     )
 
-    return <a class={styles.row} href={`/list/${user.username}`}>{content}</a>
+    return (
+        <a class={styles.row} href={`/list/${user.username}`}>
+            {content}
+        </a>
+    )
 }
 
 const relativeTimeFormatter = new Intl.RelativeTimeFormat('en-CA', {
@@ -47,7 +61,10 @@ function formatDate(date: string): string {
 
     if (diff < minute) return 'Just now'
     if (diff < hour) {
-        return relativeTimeFormatter.format(-Math.floor(diff / minute), 'minutes')
+        return relativeTimeFormatter.format(
+            -Math.floor(diff / minute),
+            'minutes',
+        )
     }
     if (diff < day) {
         return relativeTimeFormatter.format(-Math.floor(diff / hour), 'hours')

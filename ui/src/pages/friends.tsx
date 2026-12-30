@@ -3,7 +3,7 @@ import { circleAPI, friendAPI } from '../api'
 import { useUser } from '../auth'
 import { ErrorFetchError } from './error-fetch-error'
 import { useCallback, useMemo } from 'preact/hooks'
-import { EntityList } from '../components/entity-list'
+import { UserList } from '../components/user-list'
 import { bind } from '@abibby/bind'
 import { useOpenModal } from '../components/modal'
 import styles from './friends.module.css'
@@ -15,14 +15,14 @@ export function Friends() {
     const [circles, circleErr] = circleAPI.useList({})
     const openModal = useOpenModal()
 
-    const friendsSorted = useMemo(() => {
-        if (!friends) {
-            return friends
+    const circlesSorted = useMemo(() => {
+        if (!circles) {
+            return circles
         }
-        return Array.from(friends).sort((a, b) => {
+        return circles.slice().sort((a, b) => {
             return a.name.localeCompare(b.name)
         })
-    }, [friends])
+    }, [circles])
 
     const editCircle = useCallback(
         (circleID: number) => {
@@ -52,9 +52,8 @@ export function Friends() {
 
     return (
         <Fragment>
-            <h1>Friends</h1>
-            <EntityList items={friendsSorted} />
-            {circles?.map(circle => (
+            <h1>Circles</h1>
+            {circlesSorted?.map(circle => (
                 <section key={circle.id}>
                     <div class={styles.circleHeader}>
                         <h3>{circle.name} Circle</h3>
@@ -66,17 +65,23 @@ export function Friends() {
                             <Edit />
                         </button>
                     </div>
-                    <EntityList
-                        items={circle.users
-                            .filter(circleUser => circleUser.id !== user.id)
-                            .slice()
-                            .sort((a, b) => a.name.localeCompare(b.name))}
+                    <UserList
+                        users={circle.user_circles
+                            .map(userCircle => userCircle.user)
+                            .filter(circleUser => circleUser.id !== user.id)}
                     />
                 </section>
             ))}
-            <button class='primary' onClick={() => openModal('/circle/create')}>
+            <button
+                class={`primary ${styles.createCircle}`}
+                onClick={() => openModal('/circle/create')}
+            >
                 Create circle
             </button>
+            <section>
+                <h3>Friends</h3>
+                <UserList users={friends} />
+            </section>
         </Fragment>
     )
 }

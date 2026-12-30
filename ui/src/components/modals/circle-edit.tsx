@@ -10,6 +10,7 @@ import { Input } from '../form/input'
 import { Modal, ModalActions, useCloseModal } from '../modal'
 import { Spinner } from '../spinner'
 import { useUser } from '../../auth'
+import styles from './circle-edit.module.css'
 
 export function CircleEditModal() {
     const { params } = useRoute()
@@ -85,6 +86,8 @@ export function CircleEditModal() {
         )
     }
 
+    const dataListID = `circle-friend-usernames-${circle?.id}`
+
     return (
         <Modal title='Edit circle'>
             <Form onSubmit={save}>
@@ -106,21 +109,21 @@ export function CircleEditModal() {
             </Form>
             <section>
                 <h3>Members</h3>
-                <Form onSubmit={addUser}>
+                <Form onSubmit={addUser} class={styles.addPerson}>
                     <Input
                         title='Username or email'
                         type='text'
                         value={user}
                         onInput={setUser}
                         autoComplete='off'
-                        list='circle-friend-usernames'
+                        list={dataListID}
                     />
-                    <datalist id='circle-friend-usernames'>
+                    <datalist id={dataListID}>
                         {friends
                             ?.filter(
                                 friend =>
-                                    !circle?.users.some(
-                                        member => member.id === friend.id,
+                                    !circle?.user_circles.some(
+                                        member => member.user.id === friend.id,
                                     ),
                             )
                             .map(friend => (
@@ -141,7 +144,7 @@ export function CircleEditModal() {
                     </button>
                 </Form>
                 <ul>
-                    {circle?.users.map(user => (
+                    {circle?.user_circles.map(({ user }) => (
                         <li key={user.id}>
                             {user.name}{' '}
                             {removingUserID === user.id && <Spinner />}

@@ -7,6 +7,11 @@
     margin-right: auto;
 }
 
+.createCircle {
+    display: block;
+    margin: 1em 0 0 auto;
+}
+
 .friends {
     margin: 0;
     padding: 0;

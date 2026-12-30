@@ -29,23 +29,21 @@ var CircleCreate = request.Handler(func(r *CircleCreateRequest) (CircleCreateRes
 	uid := mustUserID(r.Ctx)
 
 	err := r.Update(func(tx *sqlx.Tx) error {
-		if err := model.SaveContext(r.Ctx, tx, circle); err != nil {
-			return err
-		}
-
-		user, err := db.UserQuery(r.Ctx).Find(tx, uid)
+		err := model.SaveContext(r.Ctx, tx, circle)
 		if err != nil {
 			return err
 		}
 
-		circle.Users = []*db.User{user}
-
-		userCircle := &db.UserCircle{
+		err = model.SaveContext(r.Ctx, tx, &db.UserCircle{
 			UserID:   uid,
 			CircleID: circle.ID,
 			Role:     "admin",
+		})
+		if err != nil {
+			return err
 		}
-		return model.SaveContext(r.Ctx, tx, userCircle)
+
+		return builder.LoadContext(r.Ctx, tx, circle, "UserCircles.User")
 	})
 	if err != nil {
 		return nil, err
@@ -90,8 +88,64 @@ var CircleList = request.Handler(func(r *CircleListRequest) (CircleListResponse,
 		return nil, err
 	}
 
-	for _, c := range circles {
-		c.LoadUsers()
+	if len(circles) > 0 {
+		userIDs := []any{}
+		for _, c := range circles {
+			userCircles, ok := c.UserCircles.Value()
+			if ok {
+				for _, uc := range userCircles {
+					user, ok := uc.User.Value()
+					if ok {
+						userIDs = append(userIDs, user.ID)
+					}
+				}
+			}
+		}
+
+		latestUpdates := []struct {
+			UserID        int            `db:"id"`
+			LatestUpdated sql.NullString `db:"latest_updated"`
+		}{}
+		if len(userIDs) > 0 {
+			err := r.Read(func(tx *sqlx.Tx) error {
+				return db.UserQuery(r.Ctx).
+					Select("users.id").
+					AddSelectSubquery(
+						db.ItemQuery(r.Ctx).
+							Select("items.updated_at").
+							WhereColumn("items.user_id", "=", "users.id").
+							OrderByDesc("items.updated_at").
+							WithoutGlobalScope(mixins.SoftDeleteScope).
+							Limit(1),
+						"latest_updated",
+					).
+					WhereIn("users.id", userIDs).
+					Load(tx, &latestUpdates)
+			})
+			if err != nil {
+				return nil, err
+			}
+		}
+
+		latestUpdatedByUser := make(map[int]*string, len(latestUpdates))
+		for _, latestUpdate := range latestUpdates {
+			if latestUpdate.LatestUpdated.Valid {
+				latestUpdatedByUser[latestUpdate.UserID] = &latestUpdate.LatestUpdated.String
+			}
+		}
+		for _, c := range circles {
+			userCircles, ok := c.UserCircles.Value()
+			if !ok {
+				continue
+			}
+			for _, userCircle := range userCircles {
+				user, ok := userCircle.User.Value()
+				if !ok {
+					continue
+				}
+				user.LatestUpdated = latestUpdatedByUser[user.ID]
+			}
+		}
 	}
 
 	return CircleListResponse(circles), nil

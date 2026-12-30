@@ -18,8 +18,11 @@
 .addPerson > :first-child {
     flex: 1;
     min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
-.addPerson > button {
-    margin-bottom: 0.75rem;
+.addPerson input {
+    padding-left: 0;
+    padding-right: 0;
 }

@@ -132,24 +132,11 @@ type Circle struct {
 	ID   int    `db:"id,autoincrement,primary" json:"id"`
 	Name string `db:"name"                     json:"name"`
 
-	UserCircles *builder.HasMany[*UserCircle] `json:"-"`
-
-	Users []*User `db:"-" json:"users"`
+	UserCircles *builder.HasMany[*UserCircle] `json:"user_circles"`
 }
 
 func CircleQuery(ctx context.Context) *builder.ModelBuilder[*Circle] {
 	return builder.From[*Circle]().WithContext(ctx)
-}
-
-func (c *Circle) LoadUsers() {
-	if ucs, ok := c.UserCircles.Value(); ok {
-		c.Users = make([]*User, 0, len(ucs))
-		for _, uc := range ucs {
-			if u, ok := uc.User.Value(); ok {
-				c.Users = append(c.Users, u)
-			}
-		}
-	}
 }
 
 //go:generate spice generate:migration

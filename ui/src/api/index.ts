@@ -10,7 +10,13 @@ export { FetchError }
 export type Circle = {
     id: number
     name: string
-    users: User[]
+    user_circles: UserCircle[]
+}
+
+export type UserCircle = {
+    circle_id: number
+    role: string
+    user: User
 }
 
 const circleRestAPI = buildRestModel<

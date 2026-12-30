@@ -65,36 +65,49 @@ function ActiveUserList({ items, loading }: MyListProps) {
         [items],
     )
 
-    const moveItem = useCallback(async (item: Item, newOrder: number) => {
-        const oldOrder = item.order
-        const nextItems = (sortedItems ?? []).map(it => {
-            if (it.id === item.id) {
-                return { ...it, order: newOrder }
-            }
+    const moveItem = useCallback(
+        async (item: Item, newOrder: number) => {
+            const oldOrder = item.order
+            const nextItems = (sortedItems ?? [])
+                .map(it => {
+                    if (it.id === item.id) {
+                        return { ...it, order: newOrder }
+                    }
 
-            if (oldOrder > newOrder && it.order >= newOrder && it.order < oldOrder) {
-                return { ...it, order: it.order + 1 }
-            }
-            if (oldOrder < newOrder && it.order > oldOrder && it.order <= newOrder) {
-                return { ...it, order: it.order - 1 }
-            }
-            return it
-        }).sort((a, b) => a.order - b.order)
+                    if (
+                        oldOrder > newOrder &&
+                        it.order >= newOrder &&
+                        it.order < oldOrder
+                    ) {
+                        return { ...it, order: it.order + 1 }
+                    }
+                    if (
+                        oldOrder < newOrder &&
+                        it.order > oldOrder &&
+                        it.order <= newOrder
+                    ) {
+                        return { ...it, order: it.order - 1 }
+                    }
+                    return it
+                })
+                .sort((a, b) => a.order - b.order)
 
-        // Keep the cached/API list in sync with the optimistic display so a
-        // concurrent list refresh cannot restore the pre-move positions.
-        nextItems.forEach(next => {
-            const previous = sortedItems?.find(it => it.id === next.id)
-            if (previous && previous.order !== next.order) {
-                itemAPI.softUpdate(next)
-            }
-        })
-        setSortedItems(nextItems)
-        await itemAPI.update({
-            ...item,
-            order: newOrder,
-        })
-    }, [sortedItems])
+            // Keep the cached/API list in sync with the optimistic display so a
+            // concurrent list refresh cannot restore the pre-move positions.
+            nextItems.forEach(next => {
+                const previous = sortedItems?.find(it => it.id === next.id)
+                if (previous && previous.order !== next.order) {
+                    itemAPI.softUpdate(next)
+                }
+            })
+            setSortedItems(nextItems)
+            await itemAPI.update({
+                ...item,
+                order: newOrder,
+            })
+        },
+        [sortedItems],
+    )
 
     return (
         <Fragment>
@@ -157,10 +170,6 @@ function OtherUserList({
                 <UserMinus />
             </button>
             <Fragment v-else>
-                <p>
-                    Adding a friend will let you keep track of who else is
-                    thinking about getting items.
-                </p>
                 <button class='primary' onClick={addFriend}>
                     <UserPlus />
                 </button>
