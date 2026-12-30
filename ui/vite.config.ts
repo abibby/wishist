@@ -56,6 +56,30 @@ export default defineConfig(({ mode }): UserConfig => {
                             sizes: '750x1334',
                             form_factor: 'narrow',
                         },
+                        {
+                            label: 'Your Wishlist on desktop',
+                            src: '/screenshots/desktop_list.png',
+                            sizes: '1280x720',
+                            form_factor: 'wide',
+                        },
+                        {
+                            label: 'Edit details on desktop',
+                            src: '/screenshots/desktop_list_edit.png',
+                            sizes: '1280x720',
+                            form_factor: 'wide',
+                        },
+                        {
+                            label: 'Friends wishlist on desktop',
+                            src: '/screenshots/desktop_list_friend.png',
+                            sizes: '1280x720',
+                            form_factor: 'wide',
+                        },
+                        {
+                            label: 'Friends wishlist details on desktop',
+                            src: '/screenshots/desktop_list_friend_details.png',
+                            sizes: '1280x720',
+                            form_factor: 'wide',
+                        },
                     ],
                 },
                 pwaAssets: {

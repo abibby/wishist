@@ -1,6 +1,8 @@
 node_modules
 dist
 bin
+ui/test-results
+ui/playwright-report
 
 .env
 *.sqlite
