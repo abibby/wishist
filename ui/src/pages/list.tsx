@@ -8,7 +8,7 @@ import { ErrorFetchError } from './error-fetch-error'
 import { useRoute } from 'preact-iso'
 import { ItemListReadonly } from '../components/item-list-readonly'
 import { Conditions } from '../components/conditions'
-import { UserMinus, UserPlus } from 'preact-feather'
+import { UserMinus, UserPlus } from 'lucide-preact'
 
 export function List() {
     const { params } = useRoute()

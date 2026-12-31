@@ -3,7 +3,7 @@ import { useCallback } from 'preact/hooks'
 import { useUser } from '../auth'
 import { useOpenModal } from '../components/modal'
 import styles from './default.module.css'
-import { List, Users, User, Settings } from 'preact-feather'
+import { List, Users, User, Settings } from 'lucide-preact'
 
 export function Default({ children }: RenderableProps<unknown>) {
     const [user] = useUser()

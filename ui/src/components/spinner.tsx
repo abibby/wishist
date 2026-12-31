@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import styles from './spinner.module.css'
 import { h } from 'preact'
-import { CheckCircle, XCircle } from 'preact-feather'
+import { CheckCircle, XCircle } from 'lucide-preact'
 import { signal } from '@preact/signals-core'
 import { useSignalValue } from '../hooks/signal'
 

@@ -3,18 +3,19 @@
 import eslint from '@eslint/js'
 import tseslint from 'typescript-eslint'
 import eslintPluginReactHooks from 'eslint-plugin-react-hooks'
-import eslintPluginReact from 'eslint-plugin-react'
 
 export default tseslint.config(
     {
         files: ['**/*.{ts,tsx}'],
         ignores: ['dist'],
         plugins: {
-            react: eslintPluginReact,
             'react-hooks': eslintPluginReactHooks,
         },
         rules: {
             ...eslintPluginReactHooks.configs.recommended.rules,
+            // The React Compiler immutability checks reject Preact's event-time
+            // ref mutations, which are used for imperative UI state here.
+            'react-hooks/immutability': 'off',
             // ...eslintPluginReact.configs.recommended.rules,
             '@typescript-eslint/no-unused-vars': [
                 'error',

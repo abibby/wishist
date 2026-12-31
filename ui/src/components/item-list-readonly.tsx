@@ -5,7 +5,7 @@ import { Item, UserItem } from '../api'
 import styles from './item-list.module.css'
 import { useOpenModal } from './modal'
 import { Conditions } from './conditions'
-import { Eye, ShoppingBag } from 'preact-feather'
+import { Eye, ShoppingBag } from 'lucide-preact'
 
 interface ItemListReadonlyProps {
     items: Item[] | undefined

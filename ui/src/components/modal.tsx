@@ -3,7 +3,7 @@ import { useCallback, useContext, useMemo, useRef } from 'preact/hooks'
 import styles from './modal.module.css'
 import { LocationHook, LocationProvider, useLocation } from 'preact-iso'
 import classNames from 'classnames'
-import { X } from 'preact-feather'
+import { X } from 'lucide-preact'
 
 const MODAL_QUERY = 'm'
 
