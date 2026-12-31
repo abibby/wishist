@@ -12,18 +12,22 @@ export function Share() {
             return
         }
         const u = new URL(location.href)
-        let title = u.searchParams.get('title')
-        let url = u.searchParams.get('url')
-        const text = u.searchParams.get('text')
+        let title = u.searchParams.get('title') ?? ''
+        let url = u.searchParams.get('url') ?? ''
+        let text = u.searchParams.get('text') ?? ''
+        if (!url && /^https?:\/\//.test(text)) {
+            url = text
+            text = ''
+        }
         if (!title) {
             title = url
             url = ''
         }
         itemAPI
             .create({
-                url: url ?? '',
-                name: title ?? '',
-                description: text ?? '',
+                url: url,
+                name: title,
+                description: text,
                 price: null,
                 order: 0,
             })
