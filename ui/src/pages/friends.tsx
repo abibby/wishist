@@ -57,13 +57,19 @@ export function Friends() {
                 <section key={circle.id}>
                     <div class={styles.circleHeader}>
                         <h3>{circle.name} Circle</h3>
-                        <button
-                            class='plain'
-                            aria-label={`Edit ${circle.name} circle`}
-                            onClick={bind(editCircle, circle.id)}
-                        >
-                            <Edit />
-                        </button>
+                        {circle.user_circles.some(
+                            userCircle =>
+                                userCircle.user.id === user.id &&
+                                userCircle.role === 'admin',
+                        ) && (
+                            <button
+                                class='plain'
+                                aria-label={`Edit ${circle.name} circle`}
+                                onClick={bind(editCircle, circle.id)}
+                            >
+                                <Edit />
+                            </button>
+                        )}
                     </div>
                     <UserList
                         users={circle.user_circles
