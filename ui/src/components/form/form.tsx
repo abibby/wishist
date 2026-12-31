@@ -48,7 +48,11 @@ export function Form({
 
     let errElem: JSX.Element | undefined
     if (errMsg !== undefined && fetchError?.body.fields === undefined) {
-        errElem = <div class={styles.errorMessage}>{errMsg}</div>
+        errElem = (
+            <div class={styles.errorMessage} role='alert'>
+                {errMsg}
+            </div>
+        )
     }
 
     return (

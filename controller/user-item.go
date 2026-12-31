@@ -42,6 +42,8 @@ var UserItemList = request.Handler(func(r *ListUserItemsRequest) (any, error) {
 		q := db.UserItemQuery(r.Ctx).
 			Select("user_items.*").
 			Join("items", "user_items.item_id", "=", "items.id").
+			Join("users", "items.user_id", "=", "users.id").
+			AddSelect("users.username").
 			Where("user_items.user_id", "=", uid).
 			Where("items.user_id", "!=", uid)
 
@@ -93,7 +95,10 @@ var UserItemCreate = request.Handler(func(r *UserItemCreateRequest) (any, error)
 			return request.NewHTTPError(fmt.Errorf("no item"), http.StatusUnprocessableEntity)
 		}
 
-		return model.SaveContext(r.Ctx, tx, userItem)
+		if err := model.SaveContext(r.Ctx, tx, userItem); err != nil {
+			return err
+		}
+		return tx.Get(&userItem.ItemUsername, "SELECT username FROM users WHERE id = ?", item.UserID)
 	})
 	if err != nil {
 		return nil, err
@@ -139,7 +144,10 @@ var UserItemUpdate = request.Handler(func(r *EditUserItemRequest) (any, error) {
 		userItem.Type = r.Type
 		// userItem.ItemUserID = item.UserID
 
-		return model.SaveContext(r.Ctx, tx, userItem)
+		if err := model.SaveContext(r.Ctx, tx, userItem); err != nil {
+			return err
+		}
+		return tx.Get(&userItem.ItemUsername, "SELECT username FROM users WHERE id = ?", item.UserID)
 	})
 	if err != nil {
 		return nil, err

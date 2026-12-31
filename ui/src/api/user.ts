@@ -6,6 +6,7 @@ export type User = {
     username: string
     avatar_url: string
     email: string
+    latest_updated?: string | null
 }
 
 export async function currentUser(): Promise<User> {

@@ -1,24 +1,35 @@
 import { Fragment, h } from 'preact'
-import { friendAPI } from '../api'
+import { circleAPI, friendAPI } from '../api'
 import { useUser } from '../auth'
-import styles from './friends.module.css'
 import { ErrorFetchError } from './error-fetch-error'
-import { ChevronRight } from 'preact-feather'
-import { useMemo } from 'preact/hooks'
-import { day, hour, minute } from '../time'
+import { useCallback, useMemo } from 'preact/hooks'
+import { UserList } from '../components/user-list'
+import { bind } from '@abibby/bind'
+import { useOpenModal } from '../components/modal'
+import styles from './friends.module.css'
+import { Edit } from 'preact-feather'
 
 export function Friends() {
     const [user, userLoading] = useUser()
-    const [friends, err] = friendAPI.useList()
+    const [friends, friendErr] = friendAPI.useList()
+    const [circles, circleErr] = circleAPI.useList({})
+    const openModal = useOpenModal()
 
-    const friendsSorted = useMemo(() => {
-        if (!friends) {
-            return friends
+    const circlesSorted = useMemo(() => {
+        if (!circles) {
+            return circles
         }
-        return Array.from(friends).sort((a, b) => {
+        return circles.slice().sort((a, b) => {
             return a.name.localeCompare(b.name)
         })
-    }, [friends])
+    }, [circles])
+
+    const editCircle = useCallback(
+        (circleID: number) => {
+            openModal(`/circle/${circleID}/edit`)
+        },
+        [openModal],
+    )
 
     if (userLoading) {
         return <Fragment />
@@ -32,59 +43,51 @@ export function Friends() {
         )
     }
 
-    if (err !== undefined) {
-        return <ErrorFetchError err={err} />
+    if (friendErr !== undefined) {
+        return <ErrorFetchError err={friendErr} />
+    }
+    if (circleErr !== undefined) {
+        return <ErrorFetchError err={circleErr} />
     }
 
     return (
         <Fragment>
-            <h1>Friends</h1>
-            <ul class={styles.friends}>
-                {friendsSorted?.map(f => (
-                    <li key={f.friend_id}>
-                        <a class={styles.friend} href={`/list/${f.username}`}>
-                            <img
-                                class={styles.avatar}
-                                src={f.avatar_url}
-                                alt=''
-                            />
-                            <div class={styles.name}>{f.name}</div>
-                            <div class={styles.date}>
-                                Last updated {formatDate(f.last_updated)}
-                            </div>
-                            <ChevronRight class={styles.chevron} />
-                        </a>
-                    </li>
-                ))}
-            </ul>
+            <h1>Circles</h1>
+            {circlesSorted?.map(circle => (
+                <section key={circle.id}>
+                    <div class={styles.circleHeader}>
+                        <h3>{circle.name} Circle</h3>
+                        {circle.user_circles.some(
+                            userCircle =>
+                                userCircle.user.id === user.id &&
+                                userCircle.role === 'admin',
+                        ) && (
+                            <button
+                                class='plain'
+                                aria-label={`Edit ${circle.name} circle`}
+                                onClick={bind(editCircle, circle.id)}
+                            >
+                                <Edit />
+                            </button>
+                        )}
+                    </div>
+                    <UserList
+                        users={circle.user_circles
+                            .map(userCircle => userCircle.user)
+                            .filter(circleUser => circleUser.id !== user.id)}
+                    />
+                </section>
+            ))}
+            <button
+                class={`primary ${styles.createCircle}`}
+                onClick={() => openModal('/circle/create')}
+            >
+                Create circle
+            </button>
+            <section>
+                <h3>Friends</h3>
+                <UserList users={friends} />
+            </section>
         </Fragment>
     )
-}
-
-const relativeTimeFormatter = new Intl.RelativeTimeFormat('en-CA', {
-    style: 'long',
-})
-const dateFormatter = new Intl.DateTimeFormat('en-CA', {})
-
-function formatDate(date: string): string {
-    const d = new Date(date).getTime()
-    const now = Date.now()
-    const diff = now - d
-
-    if (diff < minute) {
-        return 'Just now'
-    }
-    if (diff < hour) {
-        return relativeTimeFormatter.format(
-            -Math.floor(diff / minute),
-            'minutes',
-        )
-    }
-    if (diff < day) {
-        return relativeTimeFormatter.format(-Math.floor(diff / hour), 'hours')
-    }
-    if (diff < day * 7) {
-        return relativeTimeFormatter.format(-Math.floor(diff / day), 'days')
-    }
-    return dateFormatter.format(d)
 }

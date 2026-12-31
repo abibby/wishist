@@ -11,13 +11,16 @@
         "build": "vite build",
         "typecheck": "tsc --noEmit",
         "lint": "eslint ./src",
-        "lint-fix": "eslint ./src --fix"
+        "lint-fix": "eslint ./src --fix",
+        "test:e2e": "playwright test",
+        "test:e2e:screenshots": "GENERATE_MANIFEST_SCREENSHOTS=1 playwright test"
     },
     "keywords": [],
     "author": "",
     "license": "ISC",
     "devDependencies": {
         "@eslint/js": "^9.0.0",
+        "@playwright/test": "^1.56.1",
         "@preact/preset-vite": "^2.10.5",
         "@types/lodash.debounce": "^4.0.7",
         "@types/node": "^24.3.0",

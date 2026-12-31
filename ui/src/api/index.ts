@@ -2,9 +2,49 @@ import { db } from '../database'
 import { FetchError } from './fetch-error'
 import { NoArgs, buildRestModel } from './rest'
 import { User } from './user'
+import { apiFetch } from './internal'
 
 export type { User }
 export { FetchError }
+
+export type Circle = {
+    id: number
+    name: string
+    user_circles: UserCircle[]
+}
+
+export type UserCircle = {
+    circle_id: number
+    role: string
+    user: User
+}
+
+const circleRestAPI = buildRestModel<
+    Circle,
+    'id',
+    NoArgs | Partial<Circle>,
+    Pick<Circle, 'name'>,
+    Pick<Circle, 'id' | 'name'>,
+    Pick<Circle, 'id'>
+>('/circle', 'id', db.circles)
+
+export const circleAPI = {
+    ...circleRestAPI,
+    async addUser(circleID: number, user: string): Promise<void> {
+        await apiFetch('/circle/user', null, {
+            method: 'POST',
+            body: JSON.stringify({ circle_id: circleID, user }),
+        })
+        await circleRestAPI.list()
+    },
+    async removeUser(circleID: number, userID: number): Promise<void> {
+        await apiFetch('/circle/user', null, {
+            method: 'DELETE',
+            body: JSON.stringify({ circle_id: circleID, user_id: userID }),
+        })
+        await circleRestAPI.list()
+    },
+}
 
 export type Item = {
     id: number
@@ -32,7 +72,7 @@ export type Friend = {
 
 export type UserFriend = User &
     Friend & {
-        last_updated: string
+        last_updated: string | null
     }
 
 export const friendAPI = buildRestModel<

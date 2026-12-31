@@ -58,16 +58,13 @@ export function buildRestModel<
     const buss = new EventTarget<Record<string, ModelEvent<T>>>()
 
     function filteredItems(filters: Partial<T>) {
-        console.log(
-            'cache',
-            table.name,
-            firstOrAll(Object.keys(filters)),
-            firstOrAll(Object.values(filters)),
-        )
-
-        return table
-            .where(firstOrAll(Object.keys(filters)))
-            .equals(firstOrAll(Object.values(filters)))
+        const keys = Object.keys(filters)
+        const values = Object.values(filters)
+        // console.log('cache', table.name, keys, values)
+        if (keys.length === 0) {
+            return table
+        }
+        return table.where(firstOrAll(keys)).equals(firstOrAll(values))
     }
 
     async function put(e: ModelEvent<T>): Promise<void> {
@@ -247,6 +244,11 @@ export function buildRestModel<
             buss.dispatchEvent(new ModelEvent('update', models, request[0]))
 
             return models
+        },
+        async view(id: IDType<T, K>): Promise<T> {
+            const model = await apiFetch<T>(`${url}/${id}`)
+            buss.dispatchEvent(new ModelEvent('update', [model]))
+            return model
         },
         async create(request: TCreateRequest): Promise<T> {
             const model = await apiFetch<T>(url, null, {

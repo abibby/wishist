@@ -1,0 +1,28 @@
+.peopleHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.peopleHeader h3 {
+    margin: 0;
+}
+
+.addPerson {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.addPerson > :first-child {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.addPerson input {
+    padding-left: 0;
+    padding-right: 0;
+}

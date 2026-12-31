@@ -18,14 +18,15 @@ type User struct {
 	model.BaseModel
 	mixins.Timestamps
 	mixins.SoftDelete
-	ID        int    `db:"id,autoincrement,primary" json:"id"`
-	Name      string `db:"name"                     json:"name"`
-	Username  string `db:"username,unique"          json:"username"`
-	Email     string `db:"email"                    json:"-"`
-	Password  []byte `db:"password"                 json:"-"`
-	Lookup    string `db:"lookup"                   json:"-"`
-	Verified  bool   `db:"verified"                 json:"-"`
-	AvatarURL string `db:"-"                        json:"avatar_url"`
+	ID            int     `db:"id,autoincrement,primary" json:"id"`
+	Name          string  `db:"name"                     json:"name"`
+	Username      string  `db:"username,unique"          json:"username"`
+	Email         string  `db:"email"                    json:"-"`
+	Password      []byte  `db:"password"                 json:"-"`
+	Lookup        string  `db:"lookup"                   json:"-"`
+	Verified      bool    `db:"verified"                 json:"-"`
+	AvatarURL     string  `db:"-"                        json:"avatar_url"`
+	LatestUpdated *string `db:"-"                        json:"last_updated,omitempty"`
 }
 
 func UserQuery(ctx context.Context) *builder.ModelBuilder[*User] {

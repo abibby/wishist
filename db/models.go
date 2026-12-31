@@ -101,10 +101,10 @@ type UserItem struct {
 	model.BaseModel
 	mixins.Timestamps
 	mixins.SoftDelete
-	UserID int    `db:"user_id,primary" json:"-"`
-	ItemID int    `db:"item_id,primary" json:"item_id"`
-	Type   string `db:"type"            json:"type"`
-	// ItemUsername string `db:"item_username,readonly" json:"item_username"`
+	UserID       int    `db:"user_id,primary" json:"-"`
+	ItemID       int    `db:"item_id,primary" json:"item_id"`
+	Type         string `db:"type"            json:"type"`
+	ItemUsername string `db:"username,readonly" json:"item_username"`
 }
 
 func UserItemQuery(ctx context.Context) *builder.ModelBuilder[*UserItem] {
@@ -122,4 +122,35 @@ type Friend struct {
 
 func FriendQuery(ctx context.Context) *builder.ModelBuilder[*Friend] {
 	return builder.From[*Friend]().WithContext(ctx)
+}
+
+//go:generate spice generate:migration
+type Circle struct {
+	model.BaseModel
+	mixins.Timestamps
+	mixins.SoftDelete
+	ID   int    `db:"id,autoincrement,primary" json:"id"`
+	Name string `db:"name"                     json:"name"`
+
+	UserCircles *builder.HasMany[*UserCircle] `json:"user_circles"`
+}
+
+func CircleQuery(ctx context.Context) *builder.ModelBuilder[*Circle] {
+	return builder.From[*Circle]().WithContext(ctx)
+}
+
+//go:generate spice generate:migration
+type UserCircle struct {
+	model.BaseModel
+	mixins.Timestamps
+	mixins.SoftDelete
+	UserID   int    `db:"user_id,primary"   json:"-"`
+	CircleID int    `db:"circle_id,primary" json:"circle_id"`
+	Role     string `db:"role"              json:"role"`
+
+	User *builder.BelongsTo[*User] `json:"user"`
+}
+
+func UserCircleQuery(ctx context.Context) *builder.ModelBuilder[*UserCircle] {
+	return builder.From[*UserCircle]().WithContext(ctx)
 }

@@ -52,6 +52,14 @@
     transition: opacity 500ms;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .pageSpinnerLine {
+        display: none;
+        animation: none;
+        transition: none;
+    }
+}
+
 /* Rainbow motion */
 @keyframes loadingSlide {
     from {

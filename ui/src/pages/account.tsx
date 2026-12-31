@@ -64,7 +64,7 @@ export function Account() {
 
     return (
         <Fragment>
-            <h1>Settings</h1>
+            <h1>Account</h1>
 
             <div class={styles.avatarWrapper} onClick={editAvatar}>
                 <img

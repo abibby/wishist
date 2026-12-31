@@ -113,6 +113,12 @@ button.alert {
     color: rgba(var(--alert-contrast), var(--text-opacity));
 }
 
+.button.plain,
+button.plain {
+    background: none;
+    padding: 0;
+}
+
 .button.danger-hover:hover,
 button.danger-hover:hover {
     background-color: rgb(var(--danger));
@@ -141,6 +147,12 @@ button.alert-hover:hover {
 button.danger-hover:hover {
     background-color: rgb(var(--danger));
     color: rgba(var(--danger-contrast), var(--text-opacity));
+}
+
+.button:disabled,
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .button.lg,
