@@ -72,7 +72,7 @@ export type Friend = {
 
 export type UserFriend = User &
     Friend & {
-        last_updated: string
+        last_updated: string | null
     }
 
 export const friendAPI = buildRestModel<

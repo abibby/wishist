@@ -31,7 +31,7 @@ export function UserList({
 
 function UserListRow({ user }: { user: User | UserFriend }) {
     const detail =
-        'last_updated' in user
+        'last_updated' in user && user.last_updated
             ? `Last updated ${formatDate(user.last_updated)}`
             : undefined
     const content = (
