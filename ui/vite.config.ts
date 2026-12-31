@@ -26,12 +26,26 @@ export default defineConfig(({ mode }): UserConfig => {
                 manifest: {
                     name: 'Wishist',
                     short_name: 'Wishist',
-                    description: 'Wishlist app',
+                    description: 'Create and share wishlists with friends.',
                     theme_color: '#31363f',
                     background_color: '#222831',
                     start_url: '/',
                     id: isProd ? 'app.wishist' : 'app.wishist.' + mode,
                     orientation: 'natural',
+                    dir: 'ltr',
+                    lang: 'eng',
+                    display: 'standalone',
+                    categories: ['lifestyle', 'shopping', 'social'],
+                    share_target: {
+                        method: 'GET',
+                        action: '/share',
+                        params: {
+                            title: 'title',
+                            text: 'text',
+                            url: 'url',
+                            files: [],
+                        },
+                    },
                     screenshots: [
                         {
                             label: 'Your Wishlist',
