@@ -7,7 +7,7 @@ import { UserList } from '../components/user-list'
 import { bind } from '@abibby/bind'
 import { useOpenModal } from '../components/modal'
 import styles from './friends.module.css'
-import { Edit } from 'preact-feather'
+import { Edit } from 'lucide-preact'
 
 export function Friends() {
     const [user, userLoading] = useUser()

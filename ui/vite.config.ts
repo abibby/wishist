@@ -7,7 +7,7 @@ import { Preset } from '@vite-pwa/assets-generator/config'
 export default defineConfig(({ mode }): UserConfig => {
     const env = {
         ...process.env,
-        ...loadEnv(mode, resolve(__dirname, '..')),
+        ...loadEnv(mode, resolve(import.meta.dirname, '..')),
     }
     const isProd = mode === 'production'
 
@@ -46,6 +46,16 @@ export default defineConfig(({ mode }): UserConfig => {
                             files: [],
                         },
                     },
+                    shortcuts: [
+                        {
+                            name: 'My List',
+                            url: '/',
+                        },
+                        {
+                            name: 'Friends',
+                            url: '/friends',
+                        },
+                    ],
                     screenshots: [
                         {
                             label: 'Your Wishlist',
@@ -99,9 +109,9 @@ export default defineConfig(({ mode }): UserConfig => {
                 },
                 pwaAssets: {
                     preset: minimalPresetNoPadding,
-                    image: resolve(__dirname, 'public/icon.svg'),
+                    image: resolve(import.meta.dirname, 'public/icon.svg'),
                     integration: {
-                        outDir: resolve(__dirname, 'dist'),
+                        outDir: resolve(import.meta.dirname, 'dist'),
                     },
                 },
             }),

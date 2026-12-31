@@ -1,11 +1,18 @@
 import { useCallback, useState } from 'preact/hooks'
 import { FetchError } from '../../api'
-import { JSX, RenderableProps, createContext, h } from 'preact'
+import {
+    FormHTMLAttributes,
+    JSX,
+    RenderableProps,
+    createContext,
+    h,
+} from 'preact'
 import styles from './form.module.css'
 
 export const FormContext = createContext<FetchError | undefined>(undefined)
 
-export interface FormProps extends JSX.HTMLAttributes<HTMLFormElement> {
+export interface FormProps
+    extends Omit<FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> {
     onSubmit(): Promise<void> | void
     onCleanup?: (err: Error | undefined) => void
 }

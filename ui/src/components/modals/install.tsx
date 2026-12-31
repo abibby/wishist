@@ -1,6 +1,6 @@
 import { h, Fragment } from 'preact'
 import { Modal, useModal } from '../modal'
-import { ArrowDown, Share } from 'preact-feather'
+import { ArrowDown, Share } from 'lucide-preact'
 import styles from './install.module.css'
 import classNames from 'classnames'
 

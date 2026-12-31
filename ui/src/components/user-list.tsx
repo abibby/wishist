@@ -1,5 +1,5 @@
 import { Fragment, h } from 'preact'
-import { ChevronRight } from 'preact-feather'
+import { ChevronRight } from 'lucide-preact'
 import type { User, UserFriend } from '../api'
 import { day, hour, minute } from '../time'
 import styles from './entity-list.module.css'

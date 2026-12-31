@@ -12,7 +12,7 @@ import { Spinner } from './spinner'
 import { openToast } from './toast'
 import { sleep } from '../utils'
 import { useWindowEvent } from '../hooks/use-window-event'
-import { ChevronRight } from 'preact-feather'
+import { ChevronRight } from 'lucide-preact'
 
 type Moving = {
     element: HTMLElement

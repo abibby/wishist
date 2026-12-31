@@ -9,7 +9,7 @@ import { itemAPI } from '../../api'
 import { ErrorFetchError } from '../../pages/error-fetch-error'
 import { Spinner } from '../spinner'
 import style from './item-edit.module.css'
-import { ExternalLink } from 'preact-feather'
+import { ExternalLink } from 'lucide-preact'
 
 export function ItemEditModal() {
     const { params } = useRoute()

@@ -1,7 +1,7 @@
 import { h } from 'preact'
 import { useCallback, useEffect, useState } from 'preact/hooks'
 import { useRoute } from 'preact-iso'
-import { UserPlus, XCircle } from 'preact-feather'
+import { UserPlus, XCircle } from 'lucide-preact'
 import { bind } from '@abibby/bind'
 import { circleAPI, friendAPI } from '../../api'
 import { ErrorFetchError } from '../../pages/error-fetch-error'
